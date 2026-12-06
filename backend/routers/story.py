@@ -68,11 +68,11 @@ def generate_story_task(job_id: str, theme: str, session_id: str):
 
             job.story_id = 1 #To Do - Update StoryId
             job.status = "completed"
-            job.completed_at = datetime.now()
+            job.completed_job = datetime.now()
             db.commit()
         except Exception as e:
             job.status = "failed"
-            job.completed_at = datetime.now()
+            job.completed_job = datetime.now()
             job.error = str(e)
             db.commit()
     finally:

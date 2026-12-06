@@ -10,7 +10,7 @@ class StoryJobResponse(BaseModel):
     status: str
     created_at: datetime
     story_id: Optional[int] = None
-    completed_at: Optional[datetime] = None
+    completed_job: Optional[datetime] = None
     error: Optional[str] = None
 
     class Config:
