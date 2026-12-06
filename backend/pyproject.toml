@@ -14,6 +14,9 @@ dependencies = [
     "uvicorn>=0.55.0",
 ]
 
+[tool.uv]
+package = false
+
 [project.scripts]
 backend = "backend:main"
 
