@@ -33,7 +33,7 @@ def create_story(
     session_id: str = Depends(get_session_id),
     db: Session = Depends(get_db)
 ):
-    response.set_cookie(key=session_id, value=session_id)
+    response.set_cookie(key="session_id", value=session_id)
 
     job_id = str(uuid.uuid4())
 
@@ -76,6 +76,7 @@ def generate_story_task(job_id: str, theme: str, session_id: str):
             db.commit()
         except Exception as e:
             logger.exception("Story generation failed for job %s", job_id)
+            db.rollback()
             job.status = "failed"
             job.completed_job = datetime.now()
             job.error = str(e)
