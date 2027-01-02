@@ -1,8 +1,15 @@
-﻿export default function LoadingStatus({theme}) {
-    return <section role="status">
-        <div className="eyebrow">{theme ? "Creating your story" : "Opening your story"}</div>
+﻿const messages = {
+    submitting: "Sending your story idea…",
+    pending: "Your story is in the queue…",
+    processing: "Writing the scenes and choices…",
+    reading: "Opening your story…"
+}
+
+export default function LoadingStatus({theme, stage = "reading"}) {
+    return <section role="status" aria-live="polite">
+        <div className="eyebrow">{theme ? "Creating your story" : "Story reader"}</div>
         <h2>{theme || "Turning the page…"}</h2>
         <div className="progress" />
-        {theme && <p>Writing the paths your adventure could take…</p>}
+        <p>{messages[stage]}</p>
     </section>
 }

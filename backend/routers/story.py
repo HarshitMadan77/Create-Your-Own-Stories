@@ -49,7 +49,7 @@ def create_story(
     background_tasks.add_task(
         generate_story_task,
         job_id=job_id,
-        theme=request.theme,
+        theme=request.story_brief(),
         session_id=session_id
     )
 

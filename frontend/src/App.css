@@ -64,3 +64,31 @@ h1 {font-size:13vw}
 .ideas {gap:7px;font-size:13px}
 .ideas button {padding:8px 10px}
 }
+
+details {margin-top:18px;border-top:1px solid var(--line)}
+summary {cursor:pointer;color:var(--gold);padding:18px 0;font-weight:600}
+.settings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.settings label {font-size:14px;color:#e0e8f4}
+.settings input,.settings select {
+    display:block;width:100%;height:48px;margin-top:7px;border-radius:10px;
+    background:#10243b;border:1px solid var(--line);padding:0 12px;
+    font:16px "Segoe UI",sans-serif;color:white;color-scheme:dark
+}
+.settings input:focus,.settings select:focus {border-color:var(--gold)}
+.error-message button {margin-right:10px}
+main {grid-template-columns:minmax(0,1fr)}
+.story-generator {min-width:0}
+.story-loader {overflow-wrap:anywhere}
+@media(max-width:950px),(max-aspect-ratio:1/1) {
+    .scene,#root:before {position:absolute}
+    #root:before {height:100svh}
+    main:has(.story-loader) {padding-top:12svh}
+    .story-generator {margin-inline:auto}
+}
+@media(max-width:480px) {
+    .settings {grid-template-columns:1fr}
+    .ideas {display:grid;grid-template-columns:1fr 1fr}
+    .ideas button {min-height:44px;justify-content:center}
+    .story-node p {font-size:18px}
+}
+body {overflow-x:clip}

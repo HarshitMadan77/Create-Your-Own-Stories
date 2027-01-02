@@ -31,11 +31,11 @@ class StoryGenerator:
             ),
             (
                 "human",
-                f"Create the story with this theme: {theme}"
+                "Create a story from this brief: {brief}"
             )
         ]).partial(format_instructions=story_parser.get_format_instructions())
 
-        raw_response = llm.invoke(prompt.invoke({}))
+        raw_response = llm.invoke(prompt.invoke({"brief": theme}))
 
         response_text = raw_response.content
 
