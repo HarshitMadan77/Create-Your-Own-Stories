@@ -15,7 +15,7 @@ class CompleteStoryNodeResponse(StoryNodeBase):
     id: int
     options: List[StoryOptionsSchema] = []
 
-    class config: 
+    class Config:
         from_attributes = True
 
 class StoryBase(BaseModel):
@@ -35,4 +35,4 @@ class CompleteStoryResponse(StoryBase):
     all_nodes: Dict[int, CompleteStoryNodeResponse]
 
     class Config:
-        from_attributes: True
+        from_attributes = True

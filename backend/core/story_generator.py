@@ -47,6 +47,7 @@ class StoryGenerator:
             )
 
         story_structure = story_parser.parse(response_text)
+        cls._validate_story_structure(story_structure)
 
         story_db = Story(title = story_structure.title, session_id=session_id)
         db.add(story_db)
@@ -60,6 +61,52 @@ class StoryGenerator:
 
         db.commit()
         return story_db
+
+    @classmethod
+    def _validate_story_structure(cls, story: StoryLLMResponse) -> None:
+        ending_count = 0
+        winning_count = 0
+        losing_count = 0
+        winning_at_required_depth = False
+
+        def validate_node(node: StoryNodeLLM, depth: int) -> None:
+            nonlocal ending_count, winning_count, losing_count, winning_at_required_depth
+
+            if isinstance(node, dict):
+                node = StoryNodeLLM.model_validate(node)
+
+            if depth > 4:
+                raise ValueError("Story exceeds the maximum supported depth of 4")
+
+            if node.isEnding:
+                ending_count += 1
+                if node.isWinningEnding:
+                    winning_count += 1
+                    if depth >= 3:
+                        winning_at_required_depth = True
+                else:
+                    losing_count += 1
+                if node.options:
+                    raise ValueError("Ending nodes cannot have options")
+                return
+
+            if node.isWinningEnding:
+                raise ValueError("A winning ending flag requires an ending node")
+
+            if node.options is None or not 2 <= len(node.options) <= 3:
+                raise ValueError("Non-ending nodes must have 2-3 options")
+
+            for option in node.options:
+                validate_node(option.nextNode, depth + 1)
+
+        validate_node(story.rootNode, 1)
+
+        if ending_count < 2 or losing_count == 0:
+            raise ValueError("Story must contain at least one winning and one losing ending")
+        if winning_count == 0:
+            raise ValueError("Story must contain a winning ending")
+        if not winning_at_required_depth:
+            raise ValueError("A winning ending must be reached at depth 3 or 4")
 
     @classmethod
     def _process_story_node(cls, db: Session, story_id: int, node_data: StoryNodeLLM, is_root: bool = False) -> StoryNode:
